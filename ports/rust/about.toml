@@ -48,13 +48,6 @@ path = "LICENSE"
 license = "Apache-2.0"
 checksum = "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
 
-[curve25519-dalek.clarify]
-license = "BSD-3-Clause"
-[[curve25519-dalek.clarify.files]]
-path = "LICENSE"
-license = "BSD-3-Clause"
-checksum = "cca0bd3c4fcdba74145ef9d49c62337e2c9fbf9368288f11d0547f1b0273219f"
-
 [chrono.clarify]
 license = "MIT"
 [[chrono.clarify.files]]
@@ -62,9 +55,25 @@ path = "LICENSE.txt"
 license = "MIT"
 checksum = "946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831"
 
-[libm.clarify]
+# AWS-LC's one file names every licence and copyright holder in it, so the whole file is given under each licence.
+[aws-lc-sys.clarify]
+license = "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)"
+[[aws-lc-sys.clarify.files]]
+path = "LICENSE"
+license = "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)"
+checksum = "728536b4160e051f86d7c9c388f704866b3d512cd7df97ac3516c65279523c4e"
+
+[aws-lc-rs.clarify]
+license = "ISC AND (Apache-2.0 OR ISC)"
+[[aws-lc-rs.clarify.files]]
+path = "LICENSE"
+license = "ISC AND (Apache-2.0 OR ISC)"
+checksum = "b50b376e7d24a0598488b730c3034ffcd0b58dd36c0913a24b9903a3cfd04bf7"
+
+# Published without a licence file: its repository's, as tiberius itself ships it (side by side in cargo's registry).
+[tiberius-macros.clarify]
 license = "MIT"
-[[libm.clarify.files]]
-path = "LICENSE.txt"
+[[tiberius-macros.clarify.files]]
+path = "../tiberius-0.13.0/LICENSE-MIT.txt"
 license = "MIT"
-checksum = "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7"
+checksum = "2e9c4e8b1bb2e73696358b5b1d74d3d56403d33da333e70aa504c9b1d7b4bdd0"
