@@ -170,8 +170,8 @@ impl Database {
     pub async fn connect(&self) -> DbResult<Connection> {
         let auth = match &self.auth {
             Auth::Sql { user, password } => AuthMethod::sql_server(user, password),
-            Auth::ManagedIdentity { client_id } => AuthMethod::AADToken(managed_identity_token(client_id.as_deref()).await?),
-            Auth::Default => AuthMethod::AADToken(default_token().await?),
+            Auth::ManagedIdentity { client_id } => AuthMethod::aad_token(managed_identity_token(client_id.as_deref()).await?),
+            Auth::Default => AuthMethod::aad_token(default_token().await?),
         };
         match self.connect_to(&self.host, self.port, auth.clone()).await {
             // Azure SQL's redirect connection policy: the gateway names the worker to connect to; connect there once
@@ -196,6 +196,10 @@ impl Database {
         }
         config.encryption(if self.encrypt { EncryptionLevel::Required } else { EncryptionLevel::Off });
         config.authentication(auth);
+        // tiberius's own limits (15 s to sign in, 30 s a command by default) are off: the timeouts below cover signing in,
+        // and an import's statements can run for minutes on the smallest database.
+        config.handshake_timeout(None);
+        config.command_timeout(None);
         let tcp = tokio::time::timeout(self.timeout, TcpStream::connect(config.get_addr()))
             .await
             .map_err(|_| ConnectError::Other("Connecting to SQL Server timed out.".into()))?
